@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://danyddora1eid"]
+
+[ext_resource type="Texture2D" uid="uid://1lqxg4a5ks6l" path="res://Textures/dirt_full_new.png" id="1_evtuc"]
+[ext_resource type="PackedScene" uid="uid://cvx4lkp5grr5i" path="res://Scenes/Player/player.tscn" id="2_myojr"]
+[ext_resource type="PackedScene" uid="uid://bmjd4vxmvwuhn" path="res://Utiliy/enemy_spawner.tscn" id="3_g0k8s"]
+
+[node name="World" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 2
+texture_repeat = 3
+texture = ExtResource("1_evtuc")
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 4000)
+
+[node name="Player" parent="." instance=ExtResource("2_myojr")]
+position = Vector2(328, 88)
+
+[node name="EnemySpawner" parent="." instance=ExtResource("3_g0k8s")]
+
+[node name="Loot" type="Node2D" parent="." groups=["loot"]]

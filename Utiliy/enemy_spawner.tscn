@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmjd4vxmvwuhn"]
+
+[ext_resource type="Script" uid="uid://cdd4ltdxbetg1" path="res://Utiliy/enemy_spawner.gd" id="1_l70m7"]
+[ext_resource type="Script" uid="uid://b7cfhrswmwrxl" path="res://Utiliy/spawn_info.gd" id="2_lxc1c"]
+[ext_resource type="PackedScene" uid="uid://cluwm2g5i678u" path="res://Scenes/Enemy/enemy.tscn" id="3_1a5fa"]
+
+[sub_resource type="Resource" id="Resource_1a5fa"]
+script = ExtResource("2_lxc1c")
+time_start = 0
+time_end = 60
+enemy = ExtResource("3_1a5fa")
+enemy_num = 1
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://b7cfhrswmwrxl"
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_l70m7")
+spawns = Array[ExtResource("2_lxc1c")]([SubResource("Resource_1a5fa")])
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

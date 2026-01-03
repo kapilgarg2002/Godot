@@ -1,0 +1,81 @@
+[gd_scene load_steps=12 format=3 uid="uid://cluwm2g5i678u"]
+
+[ext_resource type="Texture2D" uid="uid://d1e6td0xqn5j4" path="res://Textures/Enemy/kolbold_weak.png" id="1_mw074"]
+[ext_resource type="Script" uid="uid://bh44so1g6uod" path="res://Scenes/Enemy/enemy.gd" id="1_nvvbs"]
+[ext_resource type="PackedScene" uid="uid://bpkarbjj46i8w" path="res://Utiliy/hurt_box.tscn" id="3_2t2r4"]
+[ext_resource type="PackedScene" uid="uid://dpuidcwfug881" path="res://Utiliy/hit_box.tscn" id="4_dmwl5"]
+[ext_resource type="AudioStream" uid="uid://ffcyn3uu4wrn" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_d40jh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvvbs"]
+atlas = ExtResource("1_mw074")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t2r4"]
+atlas = ExtResource("1_mw074")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmwl5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvvbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2t2r4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nvvbs"]
+radius = 4.0
+height = 19.4094
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmwl5"]
+size = Vector2(21, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d40jh"]
+size = Vector2(13, 18)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_nvvbs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_dmwl5")
+autoplay = "default"
+frame_progress = 0.45432
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+scale = Vector2(0.904433, 0.7213)
+shape = SubResource("CapsuleShape2D_nvvbs")
+
+[node name="HurtBox" parent="." instance=ExtResource("3_2t2r4")]
+collision_layer = 4
+collision_mask = 4
+HurtBoxType = 1
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(1.5, 3)
+shape = SubResource("RectangleShape2D_dmwl5")
+
+[node name="HitBox" parent="." instance=ExtResource("4_dmwl5")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(1.5, 2)
+shape = SubResource("RectangleShape2D_d40jh")
+
+[node name="SoundHit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_d40jh")
+volume_db = -15.0
+bus = &"SFX"
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]

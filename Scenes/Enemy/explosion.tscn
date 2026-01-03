@@ -1,0 +1,139 @@
+[gd_scene load_steps=21 format=3 uid="uid://br4o7axs6l4rh"]
+
+[ext_resource type="Texture2D" uid="uid://ce4ob45kbokli" path="res://Textures/Enemy/explosion_pixelfied.png" id="1_rygug"]
+[ext_resource type="Script" uid="uid://kpta77qikyqp" path="res://Scenes/Enemy/explosion.gd" id="2_g1f1w"]
+[ext_resource type="AudioStream" uid="uid://c6w0qpmeka6vv" path="res://Audio/SoundEffect/enemy_death.ogg" id="2_p8dts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1f1w"]
+atlas = ExtResource("1_rygug")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in1w4"]
+atlas = ExtResource("1_rygug")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxmat"]
+atlas = ExtResource("1_rygug")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hpcb"]
+atlas = ExtResource("1_rygug")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd4ij"]
+atlas = ExtResource("1_rygug")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad3hj"]
+atlas = ExtResource("1_rygug")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gai3g"]
+atlas = ExtResource("1_rygug")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jqvm"]
+atlas = ExtResource("1_rygug")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvwiv"]
+atlas = ExtResource("1_rygug")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oymq"]
+atlas = ExtResource("1_rygug")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vmkt"]
+atlas = ExtResource("1_rygug")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blyxg"]
+atlas = ExtResource("1_rygug")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm1cu"]
+atlas = ExtResource("1_rygug")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bs0b"]
+atlas = ExtResource("1_rygug")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lvd7"]
+atlas = ExtResource("1_rygug")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj725"]
+atlas = ExtResource("1_rygug")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qiatl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1f1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in1w4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxmat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hpcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd4ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad3hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gai3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jqvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvwiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oymq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vmkt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blyxg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm1cu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bs0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lvd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fj725")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_qiatl")
+frame = 11
+frame_progress = 0.123301
+script = ExtResource("2_g1f1w")
+
+[node name="SoundExplosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_p8dts")
+pitch_scale = 0.5
+autoplay = true
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

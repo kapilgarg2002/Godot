@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://ie2rkrx4hypy"]
+
+[ext_resource type="Texture2D" uid="uid://dx1nthgi04r53" path="res://Textures/Items/Gems/Gem_green.png" id="1_4o3l8"]
+[ext_resource type="Script" uid="uid://bdhllp3t7xkur" path="res://Scenes/Objects/experiance_gem.gd" id="1_bufnx"]
+[ext_resource type="AudioStream" uid="uid://cohogebwhjl01" path="res://Audio/SoundEffect/collectgem.mp3" id="3_lq1k6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3uf3"]
+size = Vector2(10, 10)
+
+[node name="ExperianceGem" type="Area2D" groups=["loot"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_bufnx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4o3l8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_q3uf3")
+
+[node name="SndCollected" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_lq1k6")
+bus = &"SFX"
+
+[connection signal="finished" from="SndCollected" to="." method="_on_snd_collected_finished"]
